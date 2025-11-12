@@ -3,11 +3,11 @@
 
 #include "graphs.h"
 
-#define INF 999999;
+#define INF 255;
 
 typedef struct map {
   node from_node;
-  unsigned int min_distance;
+  uint8_t min_distance;
 } map;
 
 typedef map **dijkstra_table;

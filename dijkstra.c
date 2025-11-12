@@ -25,7 +25,7 @@ dijkstra_table dijkstra(graph *g, node start_vertex) {
   table[start_vertex]->min_distance = 0;
 
   for (int i = 0; i < g->num_vertices; i++) {
-    unsigned int min_distance = INF;
+    uint8_t min_distance = INF;
     node current_vertex = -1;
 
     for (int j = 0; j < g->num_vertices; j++) {
@@ -41,8 +41,8 @@ dijkstra_table dijkstra(graph *g, node start_vertex) {
 
     for (int k = 0; k < g->num_vertices; k++) {
       if (has_edge(g, current_vertex, k) && !visited[k]) {
-        unsigned int new_distance = table[current_vertex]->min_distance +
-                                    has_edge(g, current_vertex, k);
+        uint8_t new_distance = table[current_vertex]->min_distance +
+                               has_edge(g, current_vertex, k);
 
         if (new_distance < table[k]->min_distance) {
           table[k]->min_distance = new_distance;

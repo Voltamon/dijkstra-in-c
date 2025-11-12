@@ -1,7 +1,6 @@
 #include "graphs.h"
-#include <assert.h>
 
-graph *create_graph(unsigned int num_vertices) {
+graph *create_graph(uint8_t num_vertices) {
   graph *g = (graph *)malloc(sizeof(*g));
   assert(g);
 
@@ -18,7 +17,7 @@ graph *create_graph(unsigned int num_vertices) {
   return g;
 }
 
-int add_edge(graph *g, unsigned int src, unsigned int dst, node dist) {
+int add_edge(graph *g, uint8_t src, uint8_t dst, node dist) {
   if (has_edge(g, src, dst))
     return 0;
 
@@ -28,7 +27,7 @@ int add_edge(graph *g, unsigned int src, unsigned int dst, node dist) {
   return 1;
 }
 
-int remove_edge(graph *g, unsigned int src, unsigned int dst) {
+int remove_edge(graph *g, uint8_t src, uint8_t dst) {
   if (!has_edge(g, src, dst))
     return 0;
 
@@ -38,7 +37,7 @@ int remove_edge(graph *g, unsigned int src, unsigned int dst) {
   return 1;
 }
 
-node has_edge(graph *g, unsigned int src, unsigned int dst) {
+node has_edge(graph *g, uint8_t src, uint8_t dst) {
   assert(g);
   assert(src >= 0 && src < g->num_vertices);
   assert(dst >= 0 && dst < g->num_vertices);
